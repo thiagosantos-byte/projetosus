@@ -1,0 +1,49 @@
+.annual-chart-suite{display:grid;gap:14px;margin:18px 0;padding:20px;border:1px solid var(--line);border-radius:17px;background:var(--glass-surface);box-shadow:inset 0 1px var(--glass-highlight),0 10px 26px rgba(28,76,99,.045)}
+.annual-chart-suite-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.annual-chart-suite-heading h2{display:flex;align-items:center;gap:9px;margin:4px 0 5px;color:var(--text);font:750 19px/1.2 Manrope,sans-serif}.annual-chart-suite-heading h2 svg{color:var(--blue)}.annual-chart-suite-heading p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}.annual-chart-source{color:var(--muted);font-size:9px;text-align:right}
+.annual-chart-context{display:grid;gap:4px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--soft-blue)}.annual-chart-context b{color:var(--text);font-size:10px}.annual-chart-context span{color:var(--muted);font-size:9px;line-height:1.5}
+.annual-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.annual-chart-card{min-width:0;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--glass-surface)}.annual-chart-card header h3{margin:0;color:var(--text);font:700 13px/1.35 Manrope,sans-serif}.annual-chart-card header p{margin:5px 0 0;color:var(--muted);font-size:9px;line-height:1.5}.annual-chart-plot{width:100%;min-width:0;margin-top:12px}.annual-chart-series-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px}.annual-chart-series-legend span,.annual-chart-series-summary span{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:9px}.annual-chart-series-legend i,.annual-chart-series-summary i{width:8px;height:8px;flex:none;border-radius:50%}.annual-chart-series-summary{display:grid;gap:9px;margin-top:14px}.annual-chart-series-summary>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.annual-chart-series-summary b{color:var(--text);font-size:11px;font-variant-numeric:tabular-nums}.annual-chart-note{margin:4px 0 0;color:var(--muted);font-size:9px;line-height:1.5}.annual-chart-empty{display:flex;align-items:center;gap:10px;min-height:120px;padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:10px;line-height:1.5}.annual-chart-empty svg{flex:none;color:var(--blue)}
+.annual-chart-card .recharts-cartesian-grid line{stroke:var(--line)}.annual-chart-card .recharts-text{fill:var(--muted)}.annual-chart-card .recharts-default-tooltip{border:1px solid var(--line)!important;border-radius:9px!important;background:var(--surface)!important;box-shadow:var(--shadow)!important}
+@media(max-width:800px){.annual-chart-grid{grid-template-columns:1fr}.annual-chart-suite-heading{display:grid}.annual-chart-source{text-align:left}}@media(max-width:520px){.annual-chart-suite{padding:13px}.annual-chart-card{padding:11px}.annual-chart-suite-heading h2{font-size:17px}}
+.annual-chart-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.annual-chart-heading-actions label{color:var(--muted);font-size:9px;font-weight:700}.annual-chart-heading-actions select{min-height:32px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;color:var(--text);background:var(--surface);font-size:10px}
+@media(max-width:800px){.annual-chart-heading-actions{justify-content:flex-start}}
+
+/* Comparações: barras HTML acessíveis, independentes do cálculo de dimensão do SVG. */
+.annual-comparison-chart-suite .annual-chart-comparison-card{display:grid;gap:14px}
+.annual-comparison-bars{display:grid;gap:19px;padding:8px 2px 4px}
+.annual-comparison-bar-row{display:grid;gap:7px;min-width:0}
+.annual-comparison-bar-heading{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:9px}
+.annual-comparison-bar-heading b{overflow-wrap:anywhere;color:var(--text);font-size:12px;font-weight:750;line-height:1.4}
+.annual-comparison-bar-heading strong{color:var(--text);font-size:13px;font-weight:850;font-variant-numeric:tabular-nums;text-align:right}
+.annual-comparison-bar-marker{width:10px;height:10px;border-radius:3px}
+.annual-comparison-bar-track{position:relative;display:flex;align-items:center;min-height:17px;overflow:hidden;border:1px solid var(--line);border-radius:999px;background:var(--soft-blue,#eef3f6)}
+.annual-comparison-bar-fill{display:block;min-width:0;height:15px;border-radius:999px;transition:width .25s ease}
+.annual-comparison-bar-track.is-unavailable{justify-content:flex-start;background:repeating-linear-gradient(135deg,#f1f3f5,#f1f3f5 6px,#e7ebee 6px,#e7ebee 12px)}
+.annual-comparison-bar-unavailable{padding:2px 9px;color:var(--muted);font-size:9px;font-weight:750}
+.annual-comparison-no-values{margin-top:4px}
+@media(max-width:520px){.annual-comparison-bar-heading{grid-template-columns:9px minmax(0,1fr)}.annual-comparison-bar-heading strong{grid-column:2;justify-self:start}.annual-comparison-bar-marker{grid-row:span 2}.annual-comparison-bar-heading b{font-size:11px}}
+
+/* Ranking territorial: barras HTML responsivas, sem dependência de dimensões SVG. */
+.annual-chart-ranking{display:grid;gap:13px;padding:4px 2px}
+.annual-chart-ranking-row{display:grid;gap:6px;min-width:0}
+.annual-chart-ranking-heading{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:9px;min-width:0}
+.annual-chart-ranking-position{display:grid;place-items:center;width:21px;height:21px;border-radius:6px;background:var(--soft-blue);color:var(--muted);font-size:10px;font-weight:800}
+.annual-chart-ranking-heading b{min-width:0;overflow-wrap:anywhere;color:var(--text);font-size:11px;font-weight:700;line-height:1.35}
+.annual-chart-ranking-heading strong{color:var(--text);font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.annual-chart-ranking-track{height:12px;overflow:hidden;border-radius:999px;background:var(--soft-blue);border:1px solid var(--line)}
+.annual-chart-ranking-track span{display:block;height:100%;min-width:2px;border-radius:999px;transition:width .25s ease}
+.annual-chart-ranking-unit{margin:2px 0 0;color:var(--muted);font-size:9px}
+
+
+/* Evolução histórica: SVG próprio para evitar conflito de camadas do renderer de gráficos. */
+.annual-trend-chart{position:relative;isolation:isolate;overflow:visible}
+.annual-trend-chart .annual-trend-plot{position:relative;z-index:1;display:block;overflow:visible}
+.annual-trend-svg{position:relative;z-index:2;display:block;width:100%;height:auto;overflow:visible;aspect-ratio:900/330}
+.annual-trend-svg text{font-family:inherit;user-select:none}
+.annual-trend-svg .annual-trend-series{isolation:isolate}
+
+
+/* Gráficos multi-ano da consulta: SVG responsivo sem dependência de Recharts. */
+.annual-svg-chart-wrap{min-width:0;overflow:hidden}
+.annual-svg-chart{display:block;width:100%;height:auto;overflow:visible;aspect-ratio:900/330}
+.annual-svg-chart text{font-family:inherit;user-select:none}
+.annual-svg-chart path,.annual-svg-chart line,.annual-svg-chart rect,.annual-svg-chart circle{vector-effect:non-scaling-stroke}

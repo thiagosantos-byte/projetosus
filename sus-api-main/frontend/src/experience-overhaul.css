@@ -1,0 +1,795 @@
+/* acolheSUS — refinamento de experiência: glass translúcido, temas, mapa e ajuda. */
+:root {
+  color-scheme: light;
+  --bg: #dff1f7;
+  --ink: #0b2a43;
+  --text: #14364d;
+  --muted: #537487;
+  --line: rgba(54, 119, 145, .18);
+  --line-strong: rgba(48, 119, 148, .32);
+  --accent-deep: #075b7b;
+  --accent: #087e9f;
+  --accent-bright: #43cce2;
+  --teal: #209c91;
+  --glass-surface: rgba(245, 253, 255, .15);
+  --glass-surface-strong: rgba(246, 253, 255, .22);
+  --glass-fill: linear-gradient(140deg, rgba(255,255,255,.25) 0%, rgba(245,252,255,.12) 48%, rgba(190,231,245,.13) 100%);
+  --glass-fill-strong: linear-gradient(140deg, rgba(255,255,255,.34) 0%, rgba(237,249,254,.2) 48%, rgba(174,224,242,.18) 100%);
+  --glass-edge: rgba(255, 255, 255, .72);
+  --glass-line: rgba(56, 132, 160, .21);
+  --glass-highlight: rgba(255, 255, 255, .9);
+  --glass-sheen: linear-gradient(145deg, rgba(255,255,255,.36) 0%, rgba(255,255,255,0) 42%);
+  --glass-fallback: #edf8fc;
+  --glass-shadow: inset 0 1px 0 rgba(255,255,255,.82), inset 0 -1px 0 rgba(255,255,255,.18), 0 24px 56px -30px rgba(12,63,87,.36);
+  --glass-blur: blur(26px) saturate(175%);
+  --glass-blur-strong: blur(32px) saturate(185%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #071d30;
+  --ink: #eaf8ff;
+  --text: #e5f4fc;
+  --muted: #a9c7d8;
+  --line: rgba(161, 212, 232, .16);
+  --line-strong: rgba(172, 224, 244, .3);
+  --accent-deep: #80d9ec;
+  --accent: #64cce0;
+  --accent-bright: #95edfa;
+  --teal: #58d5c3;
+  --glass-surface: rgba(8, 28, 45, .18);
+  --glass-surface-strong: rgba(9, 31, 50, .29);
+  --glass-fill: linear-gradient(140deg, rgba(143,219,245,.15) 0%, rgba(26,83,116,.12) 48%, rgba(4,25,43,.23) 100%);
+  --glass-fill-strong: linear-gradient(140deg, rgba(156,224,248,.21) 0%, rgba(33,91,127,.19) 48%, rgba(4,25,43,.34) 100%);
+  --glass-edge: rgba(205, 241, 251, .24);
+  --glass-line: rgba(169, 223, 240, .2);
+  --glass-highlight: rgba(229, 250, 255, .18);
+  --glass-sheen: linear-gradient(145deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,0) 44%);
+  --glass-fallback: #102b40;
+  --glass-shadow: inset 0 1px 0 rgba(226,248,255,.2), inset 0 -1px 0 rgba(226,248,255,.05), 0 26px 62px -28px rgba(0,0,0,.72);
+}
+
+html { color-scheme: light; scroll-behavior: smooth; }
+body {
+  color: var(--text);
+  background:
+    radial-gradient(1100px 720px at 4% -14%, rgba(91,216,232,.33), transparent 62%),
+    radial-gradient(900px 620px at 98% 6%, rgba(127,174,241,.22), transparent 62%),
+    radial-gradient(960px 700px at 54% 112%, rgba(113,225,197,.2), transparent 62%),
+    linear-gradient(155deg, #edf9fd 0%, #d2ebf5 52%, #c1e0ef 100%);
+  background-attachment: fixed;
+}
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(1100px 720px at 3% -12%, rgba(30,131,166,.3), transparent 63%),
+    radial-gradient(900px 620px at 100% 8%, rgba(61,91,163,.21), transparent 64%),
+    radial-gradient(900px 680px at 56% 112%, rgba(26,127,115,.16), transparent 62%),
+    linear-gradient(155deg, #071a2b 0%, #0a2941 55%, #071c30 100%);
+  background-attachment: fixed;
+}
+
+/* Vidro de baixa opacidade: o fundo deve atravessar a superfície, sem sacrificar leitura. */
+.glass-panel,
+.metric-card,
+.chart-card,
+.filter-panel,
+.explorer-results,
+.data-query-card,
+.methodology-card,
+.source-status-banner,
+.info-card,
+.epidemiology-map-card,
+.saved-list-section,
+.catalog-item,
+.analytics-toolbar,
+.quick-access-card,
+.saved-query-item,
+.map-command-strip,
+.error-panel,
+.zero-results-guidance,
+.auth-dialog,
+.infographic-query-panel,
+.infographic-visual-panel,
+.infographic-story-card,
+.infographic-kpi,
+.infographic-method-card,
+.infographic-table-panel,
+.infographic-welcome,
+.infographic-advanced,
+.infographic-provenance,
+.territory3d-legend,
+.territory3d-detail,
+.territory3d-rank,
+.territory3d-table {
+  background: var(--glass-sheen), var(--glass-fill) !important;
+  border-color: var(--glass-edge) !important;
+  box-shadow: var(--glass-shadow) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+:root[data-theme="dark"] .glass-panel,
+:root[data-theme="dark"] .metric-card,
+:root[data-theme="dark"] .chart-card,
+:root[data-theme="dark"] .filter-panel,
+:root[data-theme="dark"] .explorer-results,
+:root[data-theme="dark"] .data-query-card,
+:root[data-theme="dark"] .methodology-card,
+:root[data-theme="dark"] .source-status-banner,
+:root[data-theme="dark"] .info-card,
+:root[data-theme="dark"] .epidemiology-map-card,
+:root[data-theme="dark"] .saved-list-section,
+:root[data-theme="dark"] .catalog-item,
+:root[data-theme="dark"] .analytics-toolbar,
+:root[data-theme="dark"] .quick-access-card,
+:root[data-theme="dark"] .saved-query-item,
+:root[data-theme="dark"] .auth-dialog,
+:root[data-theme="dark"] .territory3d-legend,
+:root[data-theme="dark"] .territory3d-detail {
+  color: var(--text);
+}
+
+.topbar {
+  background: var(--glass-fill-strong) !important;
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow: var(--glass-shadow), 0 14px 38px -22px rgba(12,67,91,.42) !important;
+  -webkit-backdrop-filter: var(--glass-blur-strong) !important;
+  backdrop-filter: var(--glass-blur-strong) !important;
+}
+.main-nav {
+  background: rgba(255,255,255,.16) !important;
+  border-color: rgba(255,255,255,.46) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+}
+:root[data-theme="dark"] .main-nav {
+  background: rgba(10,40,61,.25) !important;
+  border-color: rgba(187,232,248,.18) !important;
+}
+.nav-link-item.active {
+  background: rgba(255,255,255,.34) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.62), 0 5px 18px rgba(20,102,128,.1);
+}
+:root[data-theme="dark"] .nav-link-item.active {
+  background: rgba(116,205,226,.15) !important;
+  color: #effcff !important;
+}
+
+/* Inputs e superfícies interativas seguem o mesmo material de vidro. */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea,
+.form-control,
+.form-select {
+  border-color: var(--glass-line);
+  color: var(--text);
+  background-color: rgba(255,255,255,.2);
+}
+:root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] .form-control,
+:root[data-theme="dark"] .form-select {
+  color: var(--text);
+  background-color: rgba(4,22,38,.3);
+}
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: .82; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(45,184,213,.72);
+  outline-offset: 3px;
+}
+.vaccination-mascot-ask {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 9px;
+  padding: 8px 12px;
+  border: 1px solid rgba(53,164,185,.28);
+  border-radius: 999px;
+  color: var(--accent-deep);
+  background: rgba(255,255,255,.22);
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+.vaccination-mascot-ask:hover { transform: translateY(-2px); background: rgba(255,255,255,.4); }
+:root[data-theme="dark"] .vaccination-mascot-ask { color: #c5f4ff; border-color: rgba(151,222,241,.22); background: rgba(5,30,47,.25); }
+.vaccination-mascot-message { font-size: 11px !important; line-height: 1.55 !important; background: rgba(255,255,255,.18) !important; border-color: var(--glass-line) !important; }
+:root[data-theme="dark"] .vaccination-mascot-message { color: var(--text); background: rgba(5,27,44,.22) !important; }
+.vaccination-mascot-attribution { font-size: 9px !important; }
+
+/* Mapa: vidro real nos painéis e leitura mais clara das geometrias 3D. */
+.brazil-geospatial-map {
+  min-height: 520px;
+  height: min(76vh, 820px);
+  border: 1px solid rgba(255,255,255,.72) !important;
+  border-radius: 28px;
+  background: rgba(215,240,249,.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.74), 0 24px 66px -34px rgba(5,51,75,.45) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
+}
+.brazil-geospatial-map-compact { height: 430px; min-height: 340px; border-radius: 22px; }
+.brazil-geospatial-map .maplibregl-ctrl-group,
+.geospatial-map-actions,
+.geospatial-layer-panel,
+.geospatial-selection,
+.geospatial-analysis-note, .geospatial-heat-legend,
+.geospatial-map-status,
+.geospatial-map-provenance,
+.geospatial-loading,
+.geospatial-error {
+  color: var(--text) !important;
+  border: 1px solid rgba(255,255,255,.68) !important;
+  background: rgba(243,251,255,.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.76), 0 14px 34px rgba(8,56,81,.15) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+  backdrop-filter: blur(30px) saturate(180%) !important;
+}
+:root[data-theme="dark"] .brazil-geospatial-map .maplibregl-ctrl-group,
+:root[data-theme="dark"] .geospatial-map-actions,
+:root[data-theme="dark"] .geospatial-layer-panel,
+:root[data-theme="dark"] .geospatial-selection,
+:root[data-theme="dark"] .geospatial-analysis-note, :root[data-theme="dark"] .geospatial-heat-legend,
+:root[data-theme="dark"] .geospatial-map-status,
+:root[data-theme="dark"] .geospatial-map-provenance,
+:root[data-theme="dark"] .geospatial-loading,
+:root[data-theme="dark"] .geospatial-error {
+  color: var(--text) !important;
+  border-color: rgba(194,235,249,.25) !important;
+  background: rgba(3,25,43,.33) !important;
+  box-shadow: inset 0 1px 0 rgba(222,247,255,.13), 0 16px 40px rgba(0,0,0,.25) !important;
+}
+.brazil-geospatial-map .maplibregl-ctrl-group button { min-width: 38px; min-height: 38px; }
+.geospatial-map-actions { border-radius: 16px; padding: 8px 11px; }
+.geospatial-map-actions button { min-height: 34px; border: 1px solid rgba(255,255,255,.4); border-radius: 11px; color: var(--accent-deep); background: rgba(54,190,213,.16); font-size: 11px; }
+:root[data-theme="dark"] .geospatial-map-actions button { color: #c9f3ff; background: rgba(59,171,197,.17); }
+.geospatial-layer-panel { border-radius: 18px; }
+.geospatial-layer-panel summary { min-height: 43px; padding: 12px 14px; font-size: 12px; }
+.geospatial-layer-options label { min-height: 36px; align-items: center; padding: 8px 7px; font-size: 11px; }
+.geospatial-layer-options input { width: 16px; height: 16px; }
+.geospatial-interaction-tip { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; font-weight: 650; }
+.geospatial-analysis-note { border-radius: 17px; }
+.geospatial-map-provenance { font-size: 9px; line-height: 1.35; }
+:root[data-theme="dark"] .geospatial-popup,
+:root[data-theme="dark"] .maplibregl-popup-content { color: #eaf8ff; background: rgba(5,27,44,.94); }
+:root[data-theme="dark"] .maplibregl-popup-tip { border-top-color: rgba(5,27,44,.94); border-bottom-color: rgba(5,27,44,.94); }
+.maplibregl-popup-content { border: 1px solid rgba(255,255,255,.62); border-radius: 14px; box-shadow: 0 15px 35px rgba(9,51,72,.22); }
+.maplibregl-popup-close-button { width: 26px; height: 26px; border-radius: 50%; font-size: 18px; }
+
+.global-footer { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+
+@media (max-width: 900px) {
+  .topbar { width: calc(100% - 24px); top: 8px; margin-top: 8px; border-radius: 22px; }
+  .brazil-geospatial-map { height: min(72vh, 740px); min-height: 430px; }
+}
+
+@media (max-width: 680px) {
+  body { background-attachment: scroll; }
+  .topbar { width: calc(100% - 16px); padding: 7px; border-radius: 18px; }
+  .brazil-geospatial-map { height: clamp(390px, 64svh, 640px); min-height: 390px; border-radius: 19px; }
+  .brazil-geospatial-map-compact { height: clamp(330px, 54svh, 430px); min-height: 330px; }
+  .geospatial-map-actions { top: 8px; left: 8px; max-width: calc(100% - 84px); }
+  .geospatial-interaction-tip { display: none; }
+  .geospatial-layer-panel { top: 56px; left: 8px; max-height: 42%; width: min(230px, calc(100% - 16px)); }
+  .geospatial-analysis-note { top: auto; right: 8px; bottom: 42px; width: min(210px, calc(100% - 16px)); }
+  .geospatial-map-provenance { max-width: 54%; bottom: 6px; left: 6px; font-size: 8px; }
+}
+
+@media (max-width: 420px) {
+  .geospatial-layer-panel { width: min(205px, calc(100% - 16px)); }
+  .geospatial-map-provenance { max-width: 46%; font-size: 7px; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .topbar, .glass-panel, .metric-card, .chart-card, .filter-panel,
+  .explorer-results, .data-query-card, .methodology-card, .source-status-banner,
+  .info-card, .epidemiology-map-card,
+  .geospatial-map-actions, .geospatial-layer-panel, .geospatial-selection,
+  .geospatial-analysis-note, .geospatial-heat-legend, .geospatial-map-status, .geospatial-map-provenance {
+    background: rgba(242,250,253,.9) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  :root[data-theme="dark"] .topbar, :root[data-theme="dark"] .glass-panel,
+  :root[data-theme="dark"] .metric-card, :root[data-theme="dark"] .chart-card{
+    background: rgba(8,30,48,.94) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar, .glass-panel, .metric-card, .chart-card, .filter-panel,
+  .explorer-results, .data-query-card, .methodology-card, .geospatial-map-actions, .geospatial-layer-panel,
+  .geospatial-selection, .geospatial-analysis-note, .geospatial-heat-legend, .geospatial-map-status,
+  .geospatial-map-provenance { background: var(--glass-fallback) !important; }
+}
+
+
+/* Leitura e superfícies do módulo de vacinação: menos microtexto, mais contraste. */
+.vaccination-hero,
+.vaccination-live-panel,
+.vaccination-empty-panel,
+.vaccination-chart-card,
+.vaccination-dataset-card,
+.vaccination-indicator-grid article,
+.vaccination-provenance {
+  border-color: var(--glass-edge) !important;
+  background: var(--glass-sheen), var(--glass-fill) !important;
+  box-shadow: var(--glass-shadow) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
+}
+.vaccination-hero { padding: clamp(20px, 3vw, 34px) !important; border-radius: 26px !important; }
+.vaccination-hero-copy > p { font-size: 13px !important; line-height: 1.7 !important; }
+.vaccination-kicker { font-size: 10px !important; letter-spacing: 1.15px !important; }
+.vaccination-hero-note { font-size: 11px !important; }
+.vaccination-dataset-card { padding: 12px !important; border-radius: 14px !important; }
+.vaccination-dataset-card b { font-size: 11px !important; }
+.vaccination-dataset-card small { font-size: 10px !important; line-height: 1.5 !important; }
+.vaccination-mascot-message { font-size: 11px !important; line-height: 1.6 !important; }
+.vaccination-mascot-attribution { font-size: 10px !important; line-height: 1.45 !important; }
+.vaccination-section-heading p { font-size: 11px !important; line-height: 1.55 !important; }
+.vaccination-source-status { font-size: 10px !important; }
+.vaccination-provenance { font-size: 10px !important; line-height: 1.5 !important; }
+.vaccination-indicator-grid small { font-size: 10px !important; }
+.vaccination-indicator-grid span { font-size: 10px !important; }
+.vaccination-chart-card h3 { font-size: 14px !important; }
+.vaccination-chart-card > small { font-size: 10px !important; }
+.vaccination-scope-note,
+.vaccination-method-note { font-size: 10.5px !important; line-height: 1.55 !important; }
+.vaccination-empty-panel b { font-size: 12px !important; }
+.vaccination-empty-panel p { font-size: 11px !important; line-height: 1.55 !important; }
+:root[data-theme="dark"] .vaccination-hero,
+:root[data-theme="dark"] .vaccination-live-panel,
+:root[data-theme="dark"] .vaccination-empty-panel,
+:root[data-theme="dark"] .vaccination-chart-card,
+:root[data-theme="dark"] .vaccination-dataset-card,
+:root[data-theme="dark"] .vaccination-indicator-grid article,
+:root[data-theme="dark"] .vaccination-provenance {
+  color: var(--text) !important;
+  border-color: var(--glass-edge) !important;
+  background: var(--glass-sheen), var(--glass-fill) !important;
+}
+@media (max-width: 680px) {
+  .vaccination-hero { padding: 17px !important; }
+  .vaccination-hero-copy > p { font-size: 12px !important; }
+  .vaccination-mascot-wrap { gap: 6px 11px; }
+}
+
+@media (max-width: 680px) {
+  .glass-panel, .metric-card, .chart-card, .filter-panel, .explorer-results,
+  .data-query-card, .methodology-card, .source-status-banner, .info-card,
+  .vaccination-hero, .vaccination-live-panel, .vaccination-chart-card,
+  .dashboard-map-column {
+    -webkit-backdrop-filter: blur(16px) saturate(155%);
+    backdrop-filter: blur(16px) saturate(155%);
+  }
+}
+
+.dashboard-query-card,
+.dashboard-status-card,
+.dashboard-map-column,
+.map-command-search,
+.map-command-stats span,
+.map-stage-status,
+.map-toolbar,
+.map-floating-controls button,
+.map-floating-controls span {
+  color: var(--text) !important;
+  border-color: var(--glass-edge) !important;
+  background: var(--glass-sheen), var(--glass-fill) !important;
+  box-shadow: var(--glass-shadow) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
+}
+:root[data-theme="dark"] .dashboard-query-card,
+:root[data-theme="dark"] .dashboard-status-card,
+:root[data-theme="dark"] .dashboard-map-column,
+:root[data-theme="dark"] .map-command-search,
+:root[data-theme="dark"] .map-command-stats span,
+:root[data-theme="dark"] .map-stage-status,
+:root[data-theme="dark"] .map-toolbar,
+:root[data-theme="dark"] .map-floating-controls button,
+:root[data-theme="dark"] .map-floating-controls span {
+  color: var(--text) !important;
+  border-color: var(--glass-edge) !important;
+  background: var(--glass-sheen), var(--glass-fill) !important;
+}
+
+/* Painel global de acessibilidade: preferências reais, persistentes e reversíveis. */
+html { font-size: calc(100% * var(--a11y-font-scale, 1)); }
+.accessibility-control { position: relative; display: inline-flex; align-items: center; }
+.accessibility-trigger { color: var(--text); }
+.accessibility-panel {
+  position: fixed; z-index: 1200; top: 78px; right: 18px; width: min(410px, calc(100vw - 28px));
+  max-height: min(78vh, 720px); overflow: auto; padding: 18px;
+  border: 1px solid var(--glass-edge); border-radius: 22px; color: var(--text);
+  background: var(--glass-fill-strong); box-shadow: 0 24px 70px rgba(5, 31, 49, .28);
+  -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%);
+}
+.accessibility-panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.accessibility-panel-eyebrow { display: block; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .13em; }
+.accessibility-panel-header h2 { margin: 4px 0 0; color: var(--text); font-size: 22px; letter-spacing: -.03em; }
+.accessibility-close, .accessibility-reset, .accessibility-done {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 9px 12px;
+  border: 1px solid var(--glass-edge); border-radius: 12px; color: var(--text); background: var(--glass-surface-strong); cursor: pointer;
+}
+.accessibility-close { width: 44px; padding: 0; }
+.accessibility-font-control { display: grid; grid-template-columns: 1fr 160px; gap: 8px 12px; align-items: center; padding: 13px 0 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.accessibility-font-control label { font-size: 13px; font-weight: 750; }
+.accessibility-font-control select { min-height: 44px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--text); background: var(--glass-surface-strong); }
+.accessibility-font-control small { grid-column: 1 / -1; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.accessibility-switches { display: grid; }
+.accessibility-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.accessibility-switch-row > div { display: grid; gap: 3px; min-width: 0; }
+.accessibility-switch-row strong { color: var(--text); font-size: 13px; }
+.accessibility-switch-row small { color: var(--muted); font-size: 11px; line-height: 1.45; }
+.accessibility-switch { flex: 0 0 52px; width: 52px; height: 32px; min-height: 32px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(95, 116, 130, .25); cursor: pointer; transition: background .18s ease; }
+.accessibility-switch span { display: block; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); transition: transform .18s ease; }
+.accessibility-switch.is-on { background: #087e9f; border-color: #087e9f; }
+.accessibility-switch.is-on span { transform: translateX(20px); }
+.accessibility-panel-footer { display: flex; justify-content: space-between; gap: 10px; padding-top: 15px; }
+.accessibility-done { border-color: #087e9f; color: #fff; background: #087e9f; font-weight: 750; }
+.accessibility-guidance { margin: 13px 0 0; color: var(--muted); font-size: 10.5px; line-height: 1.55; }
+.geospatial-terrain-fallback {
+  position: absolute; z-index: 5; top: 64px; left: 50%; transform: translateX(-50%); display: grid; gap: 3px;
+  width: min(390px, calc(100% - 28px)); padding: 10px 13px; border: 1px solid #a96d22; border-radius: 13px;
+  color: #53340e; background: rgba(255, 246, 222, .97); box-shadow: 0 8px 24px rgba(40,30,10,.14); font-size: 11px; line-height: 1.45;
+}
+.geospatial-terrain-fallback span { color: #684a20; }
+.geospatial-text-alternative {
+  position: relative; z-index: 6; margin: 10px 0 0; padding: 10px 13px; border: 1px solid var(--line);
+  border-radius: 14px; color: var(--text); background: var(--glass-surface-strong);
+}
+.geospatial-text-alternative summary { min-height: 36px; display: flex; align-items: center; font-size: 12px; font-weight: 750; cursor: pointer; }
+.geospatial-text-alternative p { margin: 7px 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.geospatial-text-alternative label { display: block; margin-bottom: 5px; font-size: 11px; font-weight: 750; }
+.geospatial-text-alternative select { width: min(100%, 420px); min-height: 44px; padding: 8px 11px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--text); background: var(--glass-surface-strong); }
+.geospatial-text-selection { color: var(--text) !important; }
+
+:root[data-a11y-contrast="true"] {
+  --text: #07131a; --muted: #273a45; --line: #52636b; --line-strong: #253a44;
+  --glass-surface: #ffffff; --glass-surface-strong: #ffffff; --glass-fill: #ffffff; --glass-fill-strong: #ffffff;
+  --glass-edge: #263d48; --glass-highlight: #ffffff; --glass-sheen: none;
+}
+:root[data-theme="dark"][data-a11y-contrast="true"] {
+  --bg: #000000; --text: #ffffff; --muted: #f0f0f0; --line: #ffffff; --line-strong: #ffffff;
+  --glass-surface: #080808; --glass-surface-strong: #101010; --glass-fill: #080808; --glass-fill-strong: #101010;
+  --glass-edge: #ffffff; --glass-highlight: #222222; --glass-sheen: none;
+}
+:root[data-a11y-contrast="true"] body { background: var(--bg) !important; }
+:root[data-a11y-contrast="true"] a,
+:root[data-a11y-contrast="true"] button,
+:root[data-a11y-contrast="true"] input,
+:root[data-a11y-contrast="true"] select,
+:root[data-a11y-contrast="true"] textarea { outline-offset: 3px; }
+:root[data-a11y-simple="true"] body { line-height: 1.75; }
+:root[data-a11y-simple="true"] .ambient-backdrop { opacity: .12; }
+:root[data-a11y-simple="true"] p,
+:root[data-a11y-simple="true"] li,
+:root[data-a11y-simple="true"] label { line-height: 1.75 !important; }
+:root[data-a11y-simple="true"] .page-content p { max-width: 78ch; }
+:root[data-a11y-large-targets="true"] button,
+:root[data-a11y-large-targets="true"] input,
+:root[data-a11y-large-targets="true"] select,
+:root[data-a11y-large-targets="true"] textarea,
+:root[data-a11y-large-targets="true"] .nav-link-item,
+:root[data-a11y-large-targets="true"] .profile-button,
+:root[data-a11y-large-targets="true"] .icon-button,
+:root[data-a11y-large-targets="true"] .maplibregl-ctrl-group button { min-height: 44px; }
+:root[data-a11y-large-targets="true"] .icon-button { min-width: 44px; }
+:root[data-a11y-large-targets="true"] .maplibregl-ctrl-group button { width: 44px; }
+:root[data-a11y-large-targets="true"] { --touch-target: 44px; }
+:root[data-reduce-motion="true"] *,
+:root[data-reduce-motion="true"] *::before,
+:root[data-reduce-motion="true"] *::after {
+  scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important; caret-color: auto !important;
+}
+:root[data-reduce-motion="true"] .ambient-backdrop { display: none !important; }
+@media (max-width: 680px) {
+  .accessibility-panel { top: 70px; right: 10px; max-height: calc(100dvh - 84px); }
+  .accessibility-font-control { grid-template-columns: 1fr 145px; }
+  .geospatial-terrain-fallback { top: 112px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+.auth-accessibility-shell { position: relative; min-height: 100vh; }
+.auth-accessibility-shell > .accessibility-control,
+.auth-gate-screen > .accessibility-control { position: fixed; z-index: 1300; top: 16px; right: 16px; }
+:root[data-a11y-contrast="true"] :focus-visible { outline: 3px solid currentColor !important; outline-offset: 3px !important; }
+:root[data-a11y-contrast="true"] button,
+:root[data-a11y-contrast="true"] input,
+:root[data-a11y-contrast="true"] select,
+:root[data-a11y-contrast="true"] textarea { border-width: 2px; }
+/* Entrada institucional e páginas editoriais. */
+.dashboard-entry-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin:20px 0 34px; }
+.dashboard-entry-card { display:flex; align-items:center; gap:13px; min-height:92px; padding:16px; border:1px solid var(--glass-border,rgba(255,255,255,.45)); border-radius:20px; background:var(--glass-surface,rgba(255,255,255,.42)); box-shadow:0 12px 30px rgba(14,58,78,.08); color:var(--text); text-decoration:none; backdrop-filter:blur(16px); transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.dashboard-entry-card:hover { transform:translateY(-2px); border-color:var(--accent,#228aa0); box-shadow:0 16px 34px rgba(14,58,78,.14); color:var(--text); }
+.dashboard-entry-card>svg:first-child { flex:0 0 auto; color:var(--accent,#147d95); }
+.dashboard-entry-card>svg:last-child { flex:0 0 auto; margin-left:auto; opacity:.7; }
+.dashboard-entry-card span { display:grid; gap:4px; }
+.dashboard-entry-card b { font-size:14px; }
+.dashboard-entry-card small { color:var(--text-secondary,#526b79); font-size:12px; line-height:1.45; }
+.about-page,.disease-profiles-page { display:grid; gap:24px; }
+.about-hero { padding:clamp(24px,5vw,56px); border-radius:28px; }
+.about-hero h2 { max-width:760px; margin:14px 0; font-size:clamp(30px,5vw,54px); line-height:1.06; letter-spacing:-.04em; }
+.about-hero h2 em { color:var(--accent,#167e95); font-style:normal; }
+.about-hero p,.about-narrative-grid p,.about-method-flow p { max-width:760px; color:var(--text-secondary,#526b79); line-height:1.75; }
+.about-hero .hero-actions { margin-top:22px; }
+.about-narrative-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.about-narrative-grid article,.about-method-flow { padding:24px; border:1px solid var(--glass-border,rgba(255,255,255,.5)); border-radius:22px; background:var(--glass-surface,rgba(255,255,255,.38)); backdrop-filter:blur(16px); }
+.about-narrative-grid h3,.about-method-flow h2 { margin:10px 0; }
+.about-pillars-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.about-pillar { position:relative; min-height:190px; padding:20px; border-radius:20px; }
+.about-pillar>svg { color:var(--accent,#167e95); }
+.about-pillar h3 { margin:14px 0 6px; font-size:17px; }
+.about-pillar p { margin:0; color:var(--text-secondary,#526b79); font-size:13px; line-height:1.6; }
+.about-pillar-number { position:absolute; top:18px; right:18px; color:var(--text-secondary,#526b79); font-size:11px; letter-spacing:.12em; }
+.about-method-flow { display:grid; grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr); gap:24px; align-items:start; }
+.about-method-flow ol { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+.about-method-flow li { display:flex; gap:13px; align-items:flex-start; padding:12px; border-radius:15px; background:rgba(105,170,188,.1); }
+.about-method-flow li>b { color:var(--accent,#167e95); font-size:13px; }
+.about-method-flow li span { display:grid; gap:4px; }
+.about-method-flow li small { color:var(--text-secondary,#526b79); line-height:1.5; }
+.about-disclaimer { display:flex; align-items:center; gap:12px; padding:16px 18px; border:1px solid rgba(27,119,140,.24); border-radius:18px; background:rgba(31,143,164,.08); }
+.about-disclaimer p { margin:0; flex:1; line-height:1.55; }
+.about-disclaimer>svg { flex:0 0 auto; color:var(--accent,#167e95); }
+.disease-profile-tabs { display:flex; flex-wrap:wrap; gap:9px; }
+.disease-profile-tabs button { display:flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid var(--glass-border,rgba(255,255,255,.5)); border-radius:999px; background:var(--glass-surface,rgba(255,255,255,.38)); color:var(--text); }
+.disease-profile-tabs button.active { border-color:var(--accent,#167e95); background:rgba(31,143,164,.15); box-shadow:0 0 0 2px rgba(31,143,164,.12); }
+.disease-profile-card { padding:clamp(18px,3vw,30px); border-radius:24px; }
+.disease-profile-card>header { display:flex; align-items:center; gap:15px; padding-bottom:20px; border-bottom:1px solid var(--glass-border,rgba(255,255,255,.45)); }
+.disease-profile-card>header h2 { margin:3px 0 0; font-size:30px; }
+.disease-profile-symbol { display:grid; width:52px; height:52px; place-items:center; border-radius:17px; background:rgba(31,143,164,.14); color:var(--accent,#167e95); }
+.disease-profile-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:20px 0; }
+.disease-profile-grid section { padding:16px; border:1px solid var(--glass-border,rgba(255,255,255,.4)); border-radius:17px; background:rgba(255,255,255,.14); }
+.disease-profile-grid h3 { display:flex; align-items:center; gap:8px; margin:0 0 8px; font-size:15px; }
+.disease-profile-grid h3 svg { flex:0 0 auto; color:var(--accent,#167e95); }
+.disease-profile-grid p,.disease-profile-grid li { color:var(--text-secondary,#526b79); font-size:13px; line-height:1.65; }
+.disease-profile-grid p { margin:0; }
+.disease-profile-grid ul { margin:0; padding-left:19px; }
+.disease-profile-grid li+li { margin-top:4px; }
+.disease-alert-section { border-color:rgba(190,120,32,.38)!important; }
+.disease-alert-section h3 svg { color:#b87520; }
+.disease-alert-section>a,.disease-profile-card footer>a { display:inline-flex; align-items:center; gap:6px; margin-top:10px; color:var(--accent,#167e95); font-size:12px; }
+.disease-care-note,.disease-shared-prevention { display:flex; align-items:flex-start; gap:12px; padding:15px 16px; border-radius:16px; background:rgba(31,143,164,.09); }
+.disease-care-note svg,.disease-shared-prevention svg { flex:0 0 auto; color:var(--accent,#167e95); }
+.disease-care-note p { margin:0; color:var(--text-secondary,#526b79); font-size:13px; line-height:1.6; }
+.disease-profile-card footer { display:grid; gap:4px; margin-top:14px; }
+.disease-profile-card footer small { color:var(--text-secondary,#526b79); font-size:11px; }
+.disease-shared-prevention span { display:grid; gap:4px; }
+.disease-shared-prevention small { color:var(--text-secondary,#526b79); line-height:1.6; }
+.map-mode-label { padding:7px 10px; border-radius:999px; background:rgba(28,127,149,.12); color:var(--accent,#167e95); font-size:12px; font-weight:700; }
+.vlibras-fallback { position:fixed; right:16px; bottom:16px; z-index:999; display:flex; gap:6px; align-items:center; padding:9px 12px; border:1px solid var(--glass-border,rgba(255,255,255,.5)); border-radius:12px; background:var(--glass-surface,rgba(255,255,255,.9)); color:var(--text); font-size:12px; text-decoration:none; }
+.acolhesus-vlibras { z-index:1001; }
+.saved-query-actions { display:flex; flex-wrap:wrap; gap:7px; }
+
+/* Perfis de cores preservam texto, padrões de contorno e valores numéricos. */
+:root[data-a11y-color-vision="deuteranopia"] .maplibregl-canvas,
+:root[data-a11y-color-vision="protanopia"] .maplibregl-canvas,
+:root[data-a11y-color-vision="deuteranopia"] .leaflet-tile-pane,
+:root[data-a11y-color-vision="protanopia"] .leaflet-tile-pane,
+:root[data-a11y-color-vision="deuteranopia"] .leaflet-overlay-pane,
+:root[data-a11y-color-vision="protanopia"] .leaflet-overlay-pane,
+:root[data-a11y-color-vision="deuteranopia"] .leaflet-heatmap-layer,
+:root[data-a11y-color-vision="protanopia"] .leaflet-heatmap-layer,
+:root[data-a11y-color-vision="deuteranopia"] .recharts-surface,
+:root[data-a11y-color-vision="protanopia"] .recharts-surface { filter:hue-rotate(24deg) saturate(1.15); }
+:root[data-a11y-color-vision="deuteranomaly"] .maplibregl-canvas,
+:root[data-a11y-color-vision="protanomaly"] .maplibregl-canvas,
+:root[data-a11y-color-vision="deuteranomaly"] .leaflet-tile-pane,
+:root[data-a11y-color-vision="protanomaly"] .leaflet-tile-pane,
+:root[data-a11y-color-vision="deuteranomaly"] .leaflet-overlay-pane,
+:root[data-a11y-color-vision="protanomaly"] .leaflet-overlay-pane,
+:root[data-a11y-color-vision="deuteranomaly"] .leaflet-heatmap-layer,
+:root[data-a11y-color-vision="protanomaly"] .leaflet-heatmap-layer,
+:root[data-a11y-color-vision="deuteranomaly"] .recharts-surface,
+:root[data-a11y-color-vision="protanomaly"] .recharts-surface { filter:hue-rotate(12deg) saturate(1.08); }
+:root[data-a11y-color-vision="tritanopia"] .maplibregl-canvas,
+:root[data-a11y-color-vision="tritanopia"] .leaflet-tile-pane,
+:root[data-a11y-color-vision="tritanopia"] .leaflet-overlay-pane,
+:root[data-a11y-color-vision="tritanopia"] .leaflet-heatmap-layer,
+:root[data-a11y-color-vision="tritanopia"] .recharts-surface { filter:hue-rotate(-28deg) saturate(1.14); }
+:root[data-a11y-color-vision="tritanomaly"] .maplibregl-canvas,
+:root[data-a11y-color-vision="tritanomaly"] .leaflet-tile-pane,
+:root[data-a11y-color-vision="tritanomaly"] .leaflet-overlay-pane,
+:root[data-a11y-color-vision="tritanomaly"] .leaflet-heatmap-layer,
+:root[data-a11y-color-vision="tritanomaly"] .recharts-surface { filter:hue-rotate(-14deg) saturate(1.08); }
+:root[data-a11y-color-vision="achromatopsia"] .maplibregl-canvas,
+:root[data-a11y-color-vision="achromatopsia"] .leaflet-tile-pane,
+:root[data-a11y-color-vision="achromatopsia"] .leaflet-overlay-pane,
+:root[data-a11y-color-vision="achromatopsia"] .leaflet-heatmap-layer,
+:root[data-a11y-color-vision="achromatopsia"] .recharts-surface,
+:root[data-a11y-color-vision="monochromacy"] .maplibregl-canvas,
+:root[data-a11y-color-vision="monochromacy"] .leaflet-tile-pane,
+:root[data-a11y-color-vision="monochromacy"] .leaflet-overlay-pane,
+:root[data-a11y-color-vision="monochromacy"] .leaflet-heatmap-layer,
+:root[data-a11y-color-vision="monochromacy"] .recharts-surface { filter:grayscale(1) contrast(1.18); }
+
+@media(max-width:900px) { .about-pillars-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:680px) {
+  .about-narrative-grid,.about-method-flow,.disease-profile-grid { grid-template-columns:1fr; }
+  .about-pillars-grid { grid-template-columns:1fr; }
+  .about-pillar { min-height:auto; }
+  .about-disclaimer { align-items:flex-start; }
+  .disease-profile-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .disease-profile-tabs button { justify-content:center; padding:10px 8px; font-size:12px; }
+}
+
+.epidemiological-map-2d-panel,.epidemiological-map-explorer{display:grid;gap:12px;min-width:0}
+.epidemiological-map-search{position:relative;z-index:5}
+.epidemiological-map-search form{display:flex;align-items:center;gap:7px;padding:7px;border:1px solid var(--glass-border,var(--line));border-radius:15px;background:var(--glass-surface,var(--surface));box-shadow:0 10px 28px rgba(19,53,75,.06)}
+.epidemiological-map-search form>label{display:grid;place-items:center;width:34px;height:34px;color:var(--muted)}
+.epidemiological-map-search form>input{min-width:0;flex:1;height:36px;border:0;outline:none;background:transparent;color:var(--text)}
+.epidemiological-map-search form>button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:36px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
+.epidemiological-map-search form>button:focus-visible,.epidemiological-map-territory-controls button:focus-visible,.epidemiological-map-explorer select:focus-visible{outline:3px solid #187f96;outline-offset:2px}
+.territory-search-results{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:300px;overflow:auto;margin:0;padding:6px;list-style:none;border:1px solid var(--glass-border,var(--line));border-radius:14px;background:var(--surface);box-shadow:0 18px 45px rgba(12,36,55,.18)}
+.territory-search-results li+li{border-top:1px solid var(--line)}
+.territory-search-results button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:9px;background:transparent;color:var(--text);text-align:left;cursor:pointer}
+.territory-search-results button:hover,.territory-search-results button:focus-visible{background:var(--soft-blue)}
+.territory-search-results button>span{display:grid;gap:3px}.territory-search-results small{color:var(--muted);font-size:10px}
+.epidemiological-map-territory-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.epidemiological-map-territory-controls label{display:grid;gap:5px;min-width:min(220px,100%);flex:1;color:var(--muted);font-size:11px}
+.epidemiological-map-territory-controls select{min-width:0;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text)}
+.epidemiological-map-territory-controls>.btn-outline-custom{height:38px}
+.epidemiology-map-frame{position:relative;height:clamp(330px,56vh,620px);min-height:320px;overflow:hidden;border-radius:18px}
+.epidemiology-map-frame .leaflet-container{width:100%;height:100%;font:inherit;background:#e7f0f2}
+.epidemiological-map-legend{display:flex;align-items:center;gap:8px 13px;flex-wrap:wrap;padding:11px 13px;border:1px solid var(--glass-border,var(--line));border-radius:14px;background:var(--glass-surface,var(--surface));font-size:10px}
+.epidemiological-map-legend>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.epidemiological-map-legend i{display:inline-block;width:13px;height:13px;border:1px solid rgba(20,55,72,.45);border-radius:3px}
+.epidemiological-map-legend i.is-no-data{background:repeating-linear-gradient(135deg,#d9e5e9 0 3px,#fff 3px 5px)}
+.epidemiological-map-legend i.is-low{background:#c7e8e7}.epidemiological-map-legend i.is-mid{background:#88c9cd}.epidemiological-map-legend i.is-upper-mid{background:#429eb0}.epidemiological-map-legend i.is-high{background:#176c83}
+.epidemiological-map-legend small{flex-basis:100%;color:var(--muted)}
+.epidemiological-map-error,.epidemiological-map-loading{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-size:12px}
+.epidemiological-territory-detail{position:relative;display:grid;gap:5px;padding:15px 44px 15px 16px;border:1px solid var(--glass-border,var(--line));border-radius:16px;background:var(--glass-surface,var(--surface));box-shadow:0 12px 32px rgba(14,41,59,.08)}
+.epidemiological-territory-detail>button{position:absolute;top:9px;right:9px;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);cursor:pointer}
+.epidemiological-territory-detail>small{color:var(--muted);font-size:10px;letter-spacing:.05em}.epidemiological-territory-detail>strong{font-size:18px}.epidemiological-territory-detail>span{font-size:12px}
+.annual-choice-field{min-width:min(260px,100%)}
+.annual-choice-label{display:block;color:var(--muted);font-size:11px;font-weight:650;margin-bottom:7px}
+.annual-choice-list{display:flex;flex-wrap:wrap;gap:7px}
+.annual-choice-list label{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 9px;border:1px solid var(--glass-border,var(--line));border-radius:10px;background:var(--glass-surface,var(--surface));color:var(--text);font-size:11px;cursor:pointer}
+.annual-choice-list input{accent-color:#187f96;width:16px;height:16px;margin:0}
+.annual-choice-list input:focus-visible{outline:3px solid #187f96;outline-offset:2px}
+.annual-year-choices{max-width:420px}
+.annual-comparison-summary .data-table{min-width:600px}
+@media(max-width:600px){.annual-choice-field{min-width:100%}.annual-year-choices{max-width:none}}
+@media(max-width:600px){.epidemiology-map-frame{height:54vh;min-height:300px}.epidemiological-map-territory-controls{align-items:stretch}.epidemiological-map-territory-controls label{min-width:100%}.epidemiological-map-search form>input{font-size:12px}.epidemiological-map-legend{gap:7px 9px}}
+
+/* Correções funcionais do mapa nacional 2D e da busca territorial. */
+.epidemiological-map-search{position:relative;z-index:30;overflow:visible}
+.epidemiological-map-search form{position:relative;z-index:2}
+.territory-search-results{z-index:40;max-height:min(320px,45vh);overscroll-behavior:contain}
+.epidemiology-map-frame{background:#f3f8fa}
+.epidemiology-map-frame .leaflet-container{background:#f3f8fa;outline:none}
+.epidemiology-map-frame .leaflet-control-attribution{display:none}
+:root[data-theme="dark"] .epidemiology-map-frame,
+:root[data-theme="dark"] .epidemiology-map-frame .leaflet-container{background:#142a38}
+.epidemiological-map-explorer{overflow:visible}
+.dashboard-fact-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 34px}
+.dashboard-fact-strip article{display:flex;align-items:center;gap:15px;min-height:84px;padding:15px 18px;border:1px solid var(--glass-border,rgba(255,255,255,.45));border-radius:18px;background:var(--glass-surface,rgba(255,255,255,.42));box-shadow:0 10px 24px rgba(14,58,78,.06);backdrop-filter:blur(14px)}
+.dashboard-fact-strip article>strong{flex:none;min-width:54px;color:var(--blue);font-size:26px;letter-spacing:-.05em;font-weight:850}
+.dashboard-fact-strip article>span{display:grid;gap:3px;min-width:0}
+.dashboard-fact-strip b{font-size:13px;color:var(--text)}
+.dashboard-fact-strip small{font-size:11px;color:var(--muted);line-height:1.4}
+@media(max-width:680px){.dashboard-fact-strip{grid-template-columns:1fr;margin:16px 0 24px}.dashboard-fact-strip article{min-height:70px}.territory-search-results{max-height:260px}}
+.epidemiological-map-explorer .map-attribution-note{position:static;display:block;margin:9px 0 0;padding:0;background:transparent;box-shadow:none;font-size:10px;line-height:1.45;color:var(--muted)}
+
+/* Mapa epidemiológico: contraste, contexto cartográfico e busca territorial contextual. */
+.epidemiological-map-explorer{display:grid;gap:14px;min-width:0;overflow:visible}
+.epidemiological-map-search{position:relative;z-index:60;min-width:0}
+.epidemiological-map-search form{display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 10px;border:1px solid rgba(39,111,139,.25);border-radius:16px;background:rgba(255,255,255,.88);box-shadow:0 10px 28px rgba(19,53,75,.09)}
+:root[data-theme="dark"] .epidemiological-map-search form{background:rgba(9,31,49,.94);border-color:rgba(157,214,236,.24)}
+.epidemiological-map-search form>label{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;color:#176a82}
+:root[data-theme="dark"] .epidemiological-map-search form>label{color:#8de0ed}
+.epidemiological-map-search form>input{flex:1;min-width:0;height:38px;padding:0 4px;border:0!important;outline:none!important;background:transparent!important;color:var(--text);font-size:14px;box-shadow:none!important}
+.epidemiological-map-search form>input::placeholder{color:#678394;opacity:1}
+:root[data-theme="dark"] .epidemiological-map-search form>input::placeholder{color:#9bb8c8}
+.epidemiological-map-search form>button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:42px;height:38px;padding:0 14px;border:1px solid rgba(37,105,132,.22);border-radius:11px;background:#f5fbfd;color:#14536d;font-size:12px;font-weight:750;cursor:pointer}
+.epidemiological-map-search form>button[type="submit"]{border-color:#126b83;background:linear-gradient(135deg,#126b83,#168da0);color:white}
+.epidemiological-map-search form>button:disabled{opacity:.55;cursor:wait}
+.epidemiological-map-search form>button:focus-visible,.territory-search-results button:focus-visible,.epidemiological-map-territory-controls select:focus-visible,.epidemiological-map-actions button:focus-visible{outline:3px solid #28a6c5;outline-offset:2px}
+.epidemiological-map-search form>.territory-search-clear{min-width:34px;width:34px;padding:0;background:transparent}
+.territory-search-spinner{display:grid;place-items:center;flex:0 0 22px;color:#177b91}
+.territory-search-popover{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:80;overflow:hidden;border:1px solid rgba(38,110,138,.22);border-radius:16px;background:#fff;box-shadow:0 22px 55px rgba(8,38,56,.22);color:#17394d}
+:root[data-theme="dark"] .territory-search-popover{background:#102b40;border-color:rgba(147,211,233,.23);color:#e5f4fc}
+.territory-search-popover-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px 9px;color:#315d70;font-size:11px;font-weight:800;letter-spacing:.025em}
+:root[data-theme="dark"] .territory-search-popover-heading{color:#b5d8e7}
+.territory-search-popover-heading small{color:#6c8796;font-size:10px;font-weight:600}
+.territory-search-results{position:static;display:grid;gap:3px;max-height:min(360px,48vh);overflow:auto;margin:0;padding:5px 7px 8px;list-style:none;border:0;border-radius:0;background:transparent;box-shadow:none;overscroll-behavior:contain}
+.territory-search-results li+li{border-top:1px solid rgba(38,90,112,.09)}
+.territory-search-results button{display:flex;align-items:center;gap:11px;width:100%;min-height:58px;padding:9px 10px;border:0;border-radius:10px;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.territory-search-results button:hover,.territory-search-results button.is-active{background:#eaf5f8}
+:root[data-theme="dark"] .territory-search-results button:hover,:root[data-theme="dark"] .territory-search-results button.is-active{background:rgba(76,158,186,.16)}
+.territory-result-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#e0f1f5;color:#126b83}
+:root[data-theme="dark"] .territory-result-icon{background:rgba(67,166,194,.18);color:#8de0ed}
+.territory-result-copy{display:grid;gap:4px;min-width:0;flex:1}
+.territory-result-copy b{overflow:hidden;color:inherit;font-size:13px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.territory-result-copy small{color:#668293;font-size:10px;line-height:1.35}
+:root[data-theme="dark"] .territory-result-copy small{color:#a9c7d8}
+.territory-search-results .territory-result-type{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:5px 8px;border:1px solid #d3e7ec;border-radius:999px;background:#f5fafb;color:#426b7b;font-size:9px;font-weight:800;white-space:nowrap}
+.territory-result-type.state{border-color:#c8e1ef;background:#eff7fc;color:#276489}
+.territory-search-empty{margin:0;padding:14px 16px 16px;color:#667f8d;font-size:11px;line-height:1.5}
+.territory-search-keyboard-hint{display:flex;align-items:center;gap:4px;padding:8px 14px;border-top:1px solid rgba(38,90,112,.1);color:#718995;font-size:9px}
+.epidemiological-map-territory-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.epidemiological-map-territory-controls label{display:grid;gap:6px;min-width:min(190px,100%);flex:1;color:var(--muted);font-size:11px;font-weight:700}
+.epidemiological-map-territory-controls select{width:100%;min-width:0;height:42px;padding:0 12px;border:1px solid rgba(42,107,132,.2);border-radius:11px;background:rgba(255,255,255,.86);color:#193e52;font-size:12px}
+:root[data-theme="dark"] .epidemiological-map-territory-controls select{background:#102b40;color:#e5f4fc;border-color:rgba(157,214,236,.22)}
+.epidemiological-map-territory-controls>.btn-outline-custom{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 13px;border-radius:11px}
+.epidemiology-map-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 0}
+.epidemiology-map-heading>div{display:grid;gap:3px;min-width:0}
+.epidemiology-map-heading>div>span{color:#648293;font-size:9px;font-weight:850;letter-spacing:.12em}
+.epidemiology-map-heading>div>strong{overflow:hidden;color:var(--text);font-size:15px;font-weight:850;text-overflow:ellipsis;white-space:nowrap}
+.epidemiology-map-source{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 9px;border:1px solid rgba(48,122,143,.16);border-radius:999px;background:rgba(255,255,255,.55);color:#426d7d;font-size:9px;font-weight:750}
+.epidemiology-map-source i{width:7px;height:7px;border-radius:50%;background:#1eab91;box-shadow:0 0 0 3px rgba(30,171,145,.12)}
+.epidemiology-map-frame{position:relative;height:clamp(460px,66vh,720px);min-height:420px;overflow:hidden;border:1px solid rgba(51,116,142,.2);border-radius:20px;background:#e8f0f2;box-shadow:0 18px 42px rgba(16,53,74,.13)}
+.epidemiology-map-frame .leaflet-container{width:100%;height:100%;font:inherit;background:#e7eff2;outline:none;isolation:isolate}
+.epidemiology-map-frame .leaflet-tile-pane{filter:saturate(.82) contrast(1.02)}
+.epidemiology-map-frame .leaflet-control-zoom{overflow:hidden;border:1px solid rgba(23,69,91,.18)!important;border-radius:12px!important;box-shadow:0 5px 17px rgba(11,41,58,.17)!important}
+.epidemiology-map-frame .leaflet-control-zoom a{width:34px!important;height:34px!important;line-height:34px!important;border-color:rgba(23,69,91,.1)!important;background:rgba(255,255,255,.96)!important;color:#14556d!important;font-size:20px!important}
+.epidemiology-map-frame .leaflet-control-attribution{display:block!important;padding:2px 6px!important;border-radius:6px 0 0 0;background:rgba(255,255,255,.82)!important;color:#496775!important;font-size:9px!important}
+.epidemiology-map-frame .leaflet-control-attribution a{color:#126b83!important}
+.epidemiology-map-actions{position:absolute;top:12px;left:12px;z-index:600;display:flex;gap:6px;padding:5px;border:1px solid rgba(23,77,100,.17);border-radius:13px;background:rgba(255,255,255,.94);box-shadow:0 5px 18px rgba(12,43,60,.16);backdrop-filter:blur(10px)}
+.epidemiology-map-actions button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 9px;border:0;border-radius:8px;background:transparent;color:#16566e;font-size:10px;font-weight:800;cursor:pointer}
+.epidemiology-map-actions button:hover{background:#e7f4f7}
+.territory-map-tooltip{padding:7px 9px!important;border:1px solid rgba(28,85,108,.2)!important;border-radius:9px!important;background:rgba(255,255,255,.97)!important;color:#183e52!important;box-shadow:0 5px 18px rgba(8,37,55,.16)!important}
+.territory-map-tooltip:before{border-top-color:rgba(255,255,255,.97)!important}
+.territory-map-tooltip strong{display:block;font-size:11px;font-weight:850}
+.territory-map-tooltip small{display:block;margin-top:2px;color:#698392;font-size:9px}
+.epidemiology-map-empty-state{position:absolute;inset:0;z-index:450;display:grid;align-content:center;justify-items:center;gap:9px;padding:25px;background:rgba(245,250,252,.93);color:#496b7a;text-align:center}
+.epidemiology-map-empty-state strong{color:#1c4c62;font-size:15px}
+.epidemiology-map-empty-state span{max-width:300px;font-size:11px;line-height:1.5}
+.epidemiological-map-legend{display:flex;align-items:center;gap:9px 15px;flex-wrap:wrap;padding:13px 15px;border:1px solid rgba(43,108,134,.17);border-radius:15px;background:rgba(255,255,255,.67);color:var(--text);font-size:10px}
+:root[data-theme="dark"] .epidemiological-map-legend{background:rgba(7,29,48,.72)}
+.epidemiological-map-legend-title{display:grid;gap:2px;flex-basis:100%}
+.epidemiological-map-legend-title strong{font-size:11px;font-weight:850}
+.epidemiological-map-legend-title small{color:var(--muted);font-size:9px}
+.epidemiological-map-legend>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.epidemiological-map-legend i{display:inline-block;width:15px;height:15px;border:1px solid rgba(20,55,72,.3);border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+.epidemiological-map-legend i.is-no-data{background:repeating-linear-gradient(135deg,#dce7ed 0 3px,#fff 3px 5px)}
+.epidemiological-map-legend i.is-low{background:#d5edf0}
+.epidemiological-map-legend i.is-mid{background:#9bd4dc}
+.epidemiological-map-legend i.is-upper-mid{background:#56adbd}
+.epidemiological-map-legend i.is-high{background:#12677f}
+.epidemiological-map-legend>small{flex-basis:100%;color:var(--muted);font-size:9px;line-height:1.4}
+.epidemiological-map-error,.epidemiological-map-loading{display:flex;align-items:center;gap:8px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-size:12px}
+.epidemiological-territory-detail{position:relative;display:grid;gap:6px;padding:16px 48px 16px 17px;border:1px solid rgba(43,108,134,.17);border-radius:16px;background:rgba(255,255,255,.72);box-shadow:0 10px 28px rgba(14,41,59,.08)}
+.epidemiological-territory-detail>button{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);cursor:pointer}
+.epidemiological-territory-detail>small{color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.06em}
+.epidemiological-territory-detail>strong{font-size:18px;font-weight:850}
+.epidemiological-territory-detail>span{font-size:12px}
+.epidemiological-map-explorer .map-attribution-note{position:static;display:block;margin:0;padding:0;background:transparent;box-shadow:none;color:var(--muted);font-size:9px;line-height:1.5}
+:root[data-theme="dark"] .epidemiology-map-frame,:root[data-theme="dark"] .epidemiology-map-frame .leaflet-container{background:#172f3d}
+:root[data-theme="dark"] .epidemiology-map-actions{border-color:rgba(149,211,233,.22);background:rgba(10,37,56,.94)}
+:root[data-theme="dark"] .epidemiology-map-actions button{color:#c1e7f4}
+:root[data-theme="dark"] .territory-map-tooltip{border-color:rgba(150,211,232,.2)!important;background:rgba(10,37,56,.97)!important;color:#e7f7fc!important}
+:root[data-theme="dark"] .territory-map-tooltip small{color:#a9c7d8}
+:root[data-theme="dark"] .epidemiological-territory-detail{background:rgba(7,29,48,.74)}
+@media(max-width:680px){
+  .epidemiological-map-search form{gap:5px;min-height:50px;padding:6px}
+  .epidemiological-map-search form>input{font-size:12px}
+  .epidemiological-map-search form>button{min-width:35px;padding:0 9px;font-size:10px}
+  .territory-search-results{max-height:280px}
+  .territory-result-copy small{font-size:9px}
+  .territory-result-type{font-size:8px;padding:4px 6px}
+  .epidemiological-map-territory-controls{align-items:stretch}
+  .epidemiological-map-territory-controls label{min-width:100%}
+  .epidemiology-map-heading>div>strong{font-size:13px}
+  .epidemiology-map-frame{height:58vh;min-height:380px}
+  .epidemiology-map-actions{top:9px;left:9px}
+  .epidemiology-map-actions button{min-height:30px;padding:0 7px;font-size:9px}
+  .epidemiological-map-legend{gap:8px 10px;padding:11px}
+}
+
+.epidemiological-region-coverage{color:var(--muted);font-size:10px;line-height:1.45}
+.epidemiology-map-frame .leaflet-container{background:#f3f8fa}
+:root[data-theme="dark"] .epidemiology-map-frame .leaflet-container{background:#142a38}
